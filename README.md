@@ -144,8 +144,9 @@ cone: checked 2 endpoints against 1,701,419 enumerated paths
 ```
 
 That takes about sixteen seconds. `clockwork analyze examples/cone.cw` takes **0.4 ms** on the
-same file. Enumeration is exponential on purpose: it is the only thing here slow enough to be
-believable.
+same file — about forty thousand times faster, because propagation visits each cell once while
+enumeration visits each path. Enumeration is exponential on purpose: it is the only thing here
+slow enough to be believable.
 
 Ties are not failures. When two different paths arrive at the same picosecond, the checker
 does not demand the analyzer's path be the one enumeration happened to find first — it walks
