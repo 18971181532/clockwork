@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clockwork-timing"
+version = "1.0.0"
+description = "Static timing analysis for a gate-level netlist, with an oracle that enumerates every path."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "clockwork" }]
+keywords = ["eda", "static-timing-analysis", "timing-closure", "netlist", "setup-hold", "no-dependencies"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Environment :: Console",
+]
+
+[project.scripts]
+clockwork = "clockwork.cli:main"
+
+[tool.setuptools]
+packages = ["clockwork"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

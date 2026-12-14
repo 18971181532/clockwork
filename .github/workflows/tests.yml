@@ -1,0 +1,79 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Show the interpreter
+        run: python -V && python -c "import sys; print(sys.executable)"
+
+      - name: Unit tests
+        run: python run_tests.py
+
+      - name: Demo claims
+        run: python -m clockwork demo
+
+      - name: Exit codes mean what the README says
+        run: |
+          set +e
+          check() {
+            expected=$1
+            shift
+            "$@" > /dev/null 2>&1
+            code=$?
+            if [ "$code" -ne "$expected" ]; then
+              echo "expected $expected, got $code: $*"
+              exit 1
+            fi
+            echo "ok $expected: $*"
+          }
+          check 0 python -m clockwork version
+          check 1 python -m clockwork analyze examples/alu.cw
+          check 1 python -m clockwork analyze examples/hold.cw
+          check 3 python -m clockwork analyze examples/loop.cw
+          check 3 python -m clockwork analyze examples/nope.cw
+          check 0 python -m clockwork check examples/alu.cw
+          check 2 python -m clockwork check examples/alu.cw --max-paths 2
+          check 1 python -m clockwork fmax examples/alu.cw
+          check 0 python -m clockwork fmax examples/crossing.cw
+          check 0 python -m clockwork paths examples/alu.cw --top 2
+
+      - name: JSON is JSON
+        run: |
+          python -m clockwork analyze examples/alu.cw --json > out.json || true
+          python -c "import json,sys; d=json.load(open('out.json')); assert d['worst']['slack'] == -55, d['worst']"
+
+      - name: The oracle and the analyzer agree on a generated design
+        run: |
+          python -m clockwork gen --seed 21 --levels 6 --width 4 --flat --out gen.cw
+          python -m clockwork check gen.cw
+
+      - name: Install it and run the console script
+        run: |
+          set +e
+          python -m pip install --upgrade pip
+          python -m pip install .
+          clockwork version
+          clockwork analyze examples/alu.cw > /dev/null
+          code=$?
+          test "$code" -eq 1

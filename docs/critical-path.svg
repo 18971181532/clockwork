@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">The critical path of examples/alu.cw, and why it fails</title>
+  <desc id="desc">A launch input arrives at 120 ps, passes four cells of 90, 75, 65 and 95 ps, and reaches the flop at 445 ps. The period is 560 ps and the flop needs 110 ps of setup plus 60 ps of uncertainty, so the required time is 390 ps. The path is 55 ps late.</desc>
+
+  <defs>
+    <style>
+      .cell { fill: #f8fafc; stroke: #334155; stroke-width: 1.2; }
+      .pin { fill: #eef2f7; stroke: #94a3b8; stroke-width: 1; }
+      .ink { fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+      .small { fill: #475569; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; }
+      .head { fill: #0f172a; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; }
+      .wire { stroke: #475569; stroke-width: 1.3; fill: none; }
+      .axis { stroke: #cbd5e1; stroke-width: 1; }
+      .late { fill: #b91c1c; }
+      .ok { fill: #0e7490; }
+    </style>
+  </defs>
+
+  <text class="head" x="24" y="28">examples/alu.cw: the path that limits the clock</text>
+
+  <text class="small" x="24" y="58">launch</text>
+  <rect class="pin" x="24" y="66" width="62" height="34" rx="5"/>
+  <text class="ink" x="34" y="88">a0</text>
+  <text class="small" x="34" y="116">120 ps</text>
+
+  <path class="wire" d="M86 83 H110"/>
+  <rect class="cell" x="110" y="62" width="82" height="42" rx="6"/>
+  <text class="ink" x="120" y="80">x1 xor</text>
+  <text class="small" x="120" y="95">+90 ps</text>
+  <text class="small" x="120" y="120">210 ps</text>
+
+  <path class="wire" d="M192 83 H216"/>
+  <rect class="cell" x="216" y="62" width="82" height="42" rx="6"/>
+  <text class="ink" x="226" y="80">a2 and</text>
+  <text class="small" x="226" y="95">+75 ps</text>
+  <text class="small" x="226" y="120">285 ps</text>
+
+  <path class="wire" d="M298 83 H322"/>
+  <rect class="cell" x="322" y="62" width="82" height="42" rx="6"/>
+  <text class="ink" x="332" y="80">o1 or</text>
+  <text class="small" x="332" y="95">+65 ps</text>
+  <text class="small" x="332" y="120">350 ps</text>
+
+  <path class="wire" d="M404 83 H428"/>
+  <rect class="cell" x="428" y="62" width="82" height="42" rx="6"/>
+  <text class="ink" x="438" y="80">m1 mux</text>
+  <text class="small" x="438" y="95">+95 ps</text>
+  <text class="small" x="438" y="120">445 ps</text>
+
+  <path class="wire" d="M510 83 H534"/>
+  <rect class="pin" x="534" y="66" width="82" height="34" rx="5"/>
+  <text class="ink" x="544" y="88">f1.d</text>
+  <text class="small" x="544" y="116">capture</text>
+
+  <text class="small" x="24" y="176">the same thing as a period</text>
+
+  <line class="axis" x1="24" y1="200" x2="632" y2="200"/>
+  <text class="small" x="24" y="220">0</text>
+  <text class="small" x="600" y="220">615 ps</text>
+
+  <rect class="late" x="24" y="192" width="440" height="10" rx="3" opacity="0.85"/>
+  <text class="small late" x="470" y="196">445 ps arrival</text>
+
+  <line x1="410" y1="182" x2="410" y2="212" stroke="#0e7490" stroke-width="1.6"/>
+  <text class="small ok" x="344" y="176">390 ps required</text>
+
+  <line x1="464" y1="234" x2="464" y2="252" stroke="#b91c1c" stroke-width="1.2"/>
+  <text class="small late" x="440" y="268">-55 ps</text>
+
+  <text class="small" x="24" y="292">required = 560 (period) - 110 (setup) - 60 (uncertainty). Slack = 390 - 445 = -55 ps.</text>
+  <text class="small" x="24" y="308">clockwork fmax examples/alu.cw says the same design closes at 615 ps, and proves it twice.</text>
+</svg>

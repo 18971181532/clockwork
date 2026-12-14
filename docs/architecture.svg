@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">clockwork architecture: one design, two independent answers</title>
+  <desc id="desc">A netlist is parsed and validated into a design graph. From there two routes run: forward and backward propagation produces a slack per endpoint, while path enumeration produces a longest path by brute force. The check verb compares them and refuses to pass if they disagree.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.2; }
+      .soft { fill: #eef2f7; stroke: #94a3b8; stroke-width: 1; }
+      .ink { fill: #0f172a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+      .small { fill: #475569; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; }
+      .head { fill: #0f172a; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 15px; font-weight: 600; }
+      .wire { stroke: #475569; stroke-width: 1.3; fill: none; marker-end: url(#arrow); }
+      .plain { stroke: #94a3b8; stroke-width: 1.1; fill: none; marker-end: url(#arrow); }
+      .accent { stroke: #0e7490; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <text class="head" x="24" y="30">clockwork: one design, two answers that have to agree</text>
+
+  <rect class="box" x="24" y="52" width="128" height="44" rx="6"/>
+  <text class="ink" x="36" y="79">design.cw</text>
+
+  <rect class="box" x="184" y="52" width="150" height="44" rx="6"/>
+  <text class="ink" x="196" y="72">parse + validate</text>
+  <text class="small" x="196" y="88">one driver per net, no loops</text>
+
+  <rect class="box" x="366" y="52" width="120" height="44" rx="6"/>
+  <text class="ink" x="378" y="79">design graph</text>
+
+  <path class="wire" d="M152 74 H180"/>
+  <path class="wire" d="M334 74 H362"/>
+
+  <rect class="soft" x="366" y="140" width="150" height="58" rx="6"/>
+  <text class="ink" x="378" y="163">forward: arrival</text>
+  <text class="ink" x="378" y="181">backward: required</text>
+
+  <rect class="soft" x="366" y="232" width="150" height="42" rx="6"/>
+  <text class="ink" x="378" y="258">every path, walked</text>
+
+  <path class="plain" d="M426 96 V136"/>
+  <path class="plain" d="M426 198 V228"/>
+
+  <rect class="box" x="548" y="140" width="148" height="58" rx="6"/>
+  <text class="ink" x="560" y="163">slack per endpoint</text>
+  <text class="small" x="560" y="181">required - arrival</text>
+
+  <rect class="box" x="548" y="224" width="148" height="50" rx="6"/>
+  <text class="ink" x="560" y="245">longest path</text>
+  <text class="small" x="560" y="262">and shortest, for hold</text>
+
+  <path class="accent" d="M516 169 H544"/>
+  <path class="accent" d="M516 249 H544"/>
+
+  <path class="accent" d="M622 198 V220"/>
+  <text class="small" x="630" y="214">compare</text>
+
+  <rect class="box" x="548" y="300" width="148" height="34" rx="6"/>
+  <text class="ink" x="560" y="322">check: ok, or exit 2</text>
+  <path class="accent" d="M622 274 V296"/>
+
+  <text class="small" x="24" y="330">The left column is the product. The right column is the test: it shares no propagation code,</text>
+  <text class="small" x="24" y="346">so it can only agree with it by being right.</text>
+</svg>
